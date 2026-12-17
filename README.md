@@ -29,7 +29,7 @@ Gradle:
 
 ```kotlin
 repositories { maven("https://jitpack.io") }
-dependencies { implementation("com.github.witanmarkets:witan-sdk-java:v0.1.1") }
+dependencies { implementation("com.github.witanmarkets:witan-sdk-java:v0.1.2") }
 ```
 
 Maven:
@@ -39,7 +39,7 @@ Maven:
 <dependency>
   <groupId>com.github.witanmarkets</groupId>
   <artifactId>witan-sdk-java</artifactId>
-  <version>v0.1.1</version>
+  <version>v0.1.2</version>
 </dependency>
 ```
 
@@ -47,7 +47,7 @@ sbt (Scala):
 
 ```scala
 resolvers += "jitpack" at "https://jitpack.io"
-libraryDependencies += "com.github.witanmarkets" % "witan-sdk-java" % "v0.1.1"
+libraryDependencies += "com.github.witanmarkets" % "witan-sdk-java" % "v0.1.2"
 ```
 
 ## Try it in 30 seconds
