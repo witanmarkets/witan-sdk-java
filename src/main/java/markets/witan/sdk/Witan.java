@@ -165,7 +165,12 @@ public final class Witan {
    * {@link PaymentRequiredException} with the price and the x402 URL to pay at.
    */
   public KnowledgeUnit read(String id) throws WitanException {
-    return send("GET", "/knowledge/" + seg(id) + "/full", null, null, KnowledgeUnit.class);
+    KnowledgeUnit u = send("GET", "/knowledge/" + seg(id) + "/full", null, null, KnowledgeUnit.class);
+    // a 200 whose body is not a unit (an error object, say) maps to an empty unit: refuse it
+    if (u == null || u.id == null || u.id.isEmpty() || u.title == null || u.title.isEmpty()) {
+      throw new WitanException(200, "decoding the answer: not a unit (no id or title)", null, null);
+    }
+    return u;
   }
 
   /** The public dataset projects. */

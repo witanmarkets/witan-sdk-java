@@ -3,6 +3,14 @@
 Every release of `com.github.witanmarkets:witan-sdk-java`, newest first, grouped the way
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) groups them.
 
+## Unreleased
+
+### Fixed
+
+- `read()` no longer returns an empty unit when a 200 body is not a unit (an error object, say): an answer
+  without an `id` or a `title` is a `WitanException`, as in the Rust SDK. (Found by the x402-conformance suite,
+  Optitransfer.)
+
 ## 0.1.1 — 2026-10-23
 
 ### Fixed

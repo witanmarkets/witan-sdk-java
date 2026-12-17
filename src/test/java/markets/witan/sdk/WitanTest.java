@@ -94,6 +94,14 @@ class WitanTest {
   }
 
   @Test
+  void readRejectsA200ThatIsNotAUnit() throws Exception {
+    Witan w = serve(ex -> reply(ex, 200, "{\"error\":\"unit not found\"}"));
+    WitanException e = assertThrows(WitanException.class, () -> w.read("u1"));
+    assertEquals(200, e.status);
+    assertTrue(e.getMessage().contains("not a unit"));
+  }
+
+  @Test
   void retries503ThenSucceeds() throws Exception {
     AtomicInteger n = new AtomicInteger();
     Witan w =
